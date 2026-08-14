@@ -23,4 +23,41 @@ export class ArrayIndexSegment implements IFieldPathSegment {
 
     return { found: true, value };
   }
+
+  newEmptyContainer(): jsonValue {
+    return [];
+  }
+
+  containerFor(parent: jsonValue, emptyChild: jsonValue): jsonValue {
+    if (!Array.isArray(parent)) {
+      return emptyChild;
+    }
+
+    const existing = parent[this.index];
+
+    if (
+      existing !== undefined &&
+      existing !== null &&
+      typeof existing === 'object' &&
+      Array.isArray(existing) === Array.isArray(emptyChild)
+    ) {
+      return existing;
+    }
+
+    this.assignInto(parent, emptyChild);
+    return emptyChild;
+  }
+
+  assignInto(parent: jsonValue, value: jsonValue): void {
+    if (!Array.isArray(parent)) {
+      return;
+    }
+
+    // A skipped position becomes an explicit null: JSON has no notion of a hole.
+    while (parent.length < this.index) {
+      parent.push(null);
+    }
+
+    parent[this.index] = value;
+  }
 }

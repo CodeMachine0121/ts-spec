@@ -25,4 +25,36 @@ export class ObjectKeySegment implements IFieldPathSegment {
 
     return { found: true, value };
   }
+
+  newEmptyContainer(): jsonValue {
+    return {};
+  }
+
+  containerFor(parent: jsonValue, emptyChild: jsonValue): jsonValue {
+    if (parent === null || typeof parent !== 'object' || Array.isArray(parent)) {
+      return emptyChild;
+    }
+
+    const existing = parent[this.key];
+
+    if (
+      existing !== undefined &&
+      existing !== null &&
+      typeof existing === 'object' &&
+      Array.isArray(existing) === Array.isArray(emptyChild)
+    ) {
+      return existing;
+    }
+
+    parent[this.key] = emptyChild;
+    return emptyChild;
+  }
+
+  assignInto(parent: jsonValue, value: jsonValue): void {
+    if (parent === null || typeof parent !== 'object' || Array.isArray(parent)) {
+      return;
+    }
+
+    parent[this.key] = value;
+  }
 }
