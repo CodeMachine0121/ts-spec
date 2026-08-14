@@ -17,4 +17,8 @@ export type assertionResult = {
   readonly failureReason: string | null;
 };
 
-export type assertionKind = 'statusCode' | 'fieldValue';
+/**
+ * `call` covers a failure that stopped the call from happening at all, such as
+ * a timeout or a refused connection — there was no response to assert against.
+ */
+export type assertionKind = 'statusCode' | 'fieldValue' | 'call';
