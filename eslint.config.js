@@ -38,9 +38,19 @@ export default defineConfig([
           message: 'The `any` type is forbidden. Give an explicit named type instead (CLAUDE.md).',
         },
         {
-          selector: 'MethodDefinition[static=true][accessibility="private"]',
+          selector: 'MethodDefinition[accessibility="private"]',
           message:
-            'A `private static` method is a code smell. Move it onto the object it belongs to as an instance method (CLAUDE.md).',
+            'Private methods are forbidden. Extract a collaborator class instead of hiding a step (CLAUDE.md).',
+        },
+        {
+          selector: 'MethodDefinition[static=true]',
+          message:
+            'Static methods are forbidden. Put the behaviour on an instance, or on a collaborator that is injected (CLAUDE.md).',
+        },
+        {
+          selector: 'PropertyDefinition[static=true]',
+          message:
+            'Static properties are forbidden. Hold the value on an instance instead (CLAUDE.md).',
         },
         {
           selector: 'TSEnumDeclaration',
