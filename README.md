@@ -101,6 +101,27 @@ Credentials belong in `--header`, never in a feature file. Any header named
 `authorization`, `cookie`, `token`, `secret`, or `api-key` is masked as `***` in both the
 terminal output and the JSON report, because CI logs are public.
 
+### Sending several headers
+
+`--header` carries **one** header, written as `"Name: value"`. To send more than one, repeat
+the option — every one of them is applied to every request.
+
+```
+ts-spec "specs/*.feature" \
+  --base-url http://localhost:3000 \
+  --header "Authorization: Bearer $TOKEN" \
+  --header "X-Tenant-Id: acme" \
+  --header "Content-Type: application/json"
+```
+
+The name and the value are split at the **first** colon and trimmed, so a value may contain
+colons of its own — a bearer token or a URL routinely does.
+
+There is no separator that packs several headers into one option: `--header "A: 1, B: 2"` is
+read as a single header named `A` whose value is `1, B: 2`. A value that is not written as
+`"Name: value"` at all — no colon, or nothing before the colon — is a usage error and exits
+with `2`.
+
 ## The built-in sentences
 
 One `Given`, three optional `When`s, and two `Then`s. That is the whole vocabulary.
