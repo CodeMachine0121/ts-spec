@@ -34,7 +34,24 @@ all**. Install it, write a `.feature` file, run it; there is no glue layer in be
 The cost is that the sentences cannot be freely extended. **That is a deliberate trade:
 constrained sentences in exchange for zero glue.**
 
-## Getting started
+## Installation
+
+Requires **Node.js 22 or newer** (the CLI expands globs with the built-in `fs.glob`).
+
+```
+npm install -g @ksz54213/ts-spec        # or: bun add -g @ksz54213/ts-spec
+ts-spec "specs/*.feature" --base-url http://localhost:3000
+```
+
+Without a global install:
+
+```
+npx @ksz54213/ts-spec "specs/*.feature" --base-url http://localhost:3000
+```
+
+The published package is a single bundled file and pulls in no runtime dependencies.
+
+## Local development
 
 ```
 bun install

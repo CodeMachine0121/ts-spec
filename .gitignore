@@ -5,6 +5,9 @@ node_modules/
 dist/
 *.tsbuildinfo
 
+# Packaging output
+*.tgz
+
 # Test output
 coverage/
 

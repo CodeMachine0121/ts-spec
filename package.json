@@ -1,16 +1,40 @@
 {
-  "name": "ts-spec",
+  "name": "@ksz54213/ts-spec",
   "version": "0.1.0",
-  "description": "A CLI tool that reads Gherkin feature files, calls APIs, and verifies responses",
+  "description": "A CLI tool that reads Gherkin feature files, calls APIs, and verifies responses — no step definitions required",
   "type": "module",
   "bin": {
     "ts-spec": "./dist/main.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
+  "keywords": [
+    "gherkin",
+    "cucumber",
+    "api",
+    "contract-testing",
+    "bdd",
+    "cli",
+    "spec-driven"
+  ],
+  "author": "James Hsueh",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CodeMachine0121/ts-spec.git"
+  },
+  "homepage": "https://github.com/CodeMachine0121/ts-spec#readme",
+  "bugs": {
+    "url": "https://github.com/CodeMachine0121/ts-spec/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "dev": "bun run src/main.ts",
@@ -22,21 +46,20 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "prepublishOnly": "bun run lint && bun run typecheck && bun run test && bun run build",
     "prepare": "husky"
   },
-  "dependencies": {
+  "devDependencies": {
     "@cucumber/gherkin": "^32.1.0",
     "@cucumber/messages": "^27.0.2",
-    "commander": "^13.1.0",
-    "picocolors": "^1.1.1"
-  },
-  "devDependencies": {
     "@eslint/js": "^9.20.0",
     "@types/node": "^22.13.0",
     "@typescript/native-preview": "latest",
+    "commander": "^13.1.0",
     "eslint": "^9.20.0",
     "eslint-config-prettier": "^10.0.1",
     "husky": "^9.1.7",
+    "picocolors": "^1.1.1",
     "prettier": "^3.5.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.24.0",
