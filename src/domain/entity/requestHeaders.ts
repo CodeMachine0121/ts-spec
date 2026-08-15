@@ -33,6 +33,19 @@ export class RequestHeaders {
     );
   }
 
+  /**
+   * The reporting reading of headers that were actually sent — which includes the
+   * content type a body adds, not just the ones supplied at the command line.
+   */
+  mask(sentHeaders: Record<string, string>): Record<string, string> {
+    return Object.fromEntries(
+      Object.entries(sentHeaders).map(([name, value]) => [
+        name,
+        this.carriesCredential(name) ? maskedValue : value,
+      ]),
+    );
+  }
+
   carriesCredential(headerName: string): boolean {
     const comparableName = headerName.toLowerCase();
 

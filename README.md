@@ -34,12 +34,6 @@ all**. Install it, write a `.feature` file, run it; there is no glue layer in be
 The cost is that the sentences cannot be freely extended. **That is a deliberate trade:
 constrained sentences in exchange for zero glue.**
 
-## Status
-
-The domain entities and their unit tests are in place. **The runner is not wired up yet** —
-`ts-spec` currently parses its arguments and exits with `2`. The example backend and its
-feature files below are complete and are the fixture the runner will land against.
-
 ## Getting started
 
 ```

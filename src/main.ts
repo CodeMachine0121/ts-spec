@@ -1,40 +1,31 @@
 #!/usr/bin/env node
-import { Command } from 'commander';
-import { allPassedExitCode, usageErrorExitCode } from './shared/exitCode.js';
+import { RunSpecApplication } from './application/runSpecApplication.js';
+import { RunSpecCommand } from './controller/runSpecCommand.js';
+import { SpecExecutionService } from './domain/service/specExecutionService.js';
+import { type IReporter } from './domain/interface/iReporter.js';
+import { FeatureSpecRepository } from './infrastructure/gherkin/featureSpecRepository.js';
+import { ApiRequestProxy } from './infrastructure/http/apiRequestProxy.js';
+import { ConsoleReporter } from './infrastructure/report/consoleReporter.js';
+import { JsonReporter } from './infrastructure/report/jsonReporter.js';
 
 /**
- * Composition root. The CLI surface below matches PRD section 5.1; the wiring of
- * `RunSpecCommand` and its dependencies lands with the first use case.
+ * Composition root. Everything is constructed here and nowhere else, which is
+ * what keeps every other class free to be handed a test double instead.
+ *
+ * The arguments are read before the reporters are built, because `--output` and
+ * `--verbose` decide which reporters there are.
  */
-const program = new Command();
+const command = new RunSpecCommand();
+const request = command.readRequest(process.argv);
 
-program
-  .name('ts-spec')
-  .description('Read Gherkin feature files, call APIs, and verify their responses')
-  .version('0.1.0')
-  .argument('<patterns...>', 'one or more feature file paths or globs')
-  .requiredOption('--base-url <url>', 'API base URL, joined with each feature file path')
-  .option(
-    '--header <header>',
-    'a header applied to every request, as "Name: value"; repeatable',
-    (value: string, previous: string[]): string[] => [...previous, value],
-    [],
-  )
-  .option('--timeout <milliseconds>', 'per-request timeout in milliseconds', '30000')
-  .option('--output <file>', 'additionally write a JSON report to this path')
-  .option('--verbose', 'also dump request and response for passing scenarios', false)
-  .action((): void => {
-    process.stderr.write('ts-spec: the spec runner is not implemented yet.\n');
-    process.exitCode = usageErrorExitCode;
-  });
+const reporters: IReporter[] = [
+  new ConsoleReporter(request.verbose),
+  ...(request.outputPath === null ? [] : [new JsonReporter(request.outputPath)]),
+];
 
-/**
- * Commander exits with 1 on a usage error, but PRD section 5.4 reserves 1 for a
- * failing scenario and requires 2 for a wrong invocation. Help and version output
- * remain a successful invocation.
- */
-program.exitOverride((commanderError): never => {
-  process.exit(commanderError.exitCode === 0 ? allPassedExitCode : usageErrorExitCode);
-});
+const application = new RunSpecApplication(
+  new SpecExecutionService(new FeatureSpecRepository(), new ApiRequestProxy()),
+  reporters,
+);
 
-program.parse();
+process.exitCode = await command.run(request, application);

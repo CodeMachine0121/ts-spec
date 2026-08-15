@@ -67,12 +67,3 @@ ts-spec "examples/features/*.feature" --base-url http://localhost:3000
   API, and belong in the tool's own test suite.
 - **Authentication.** The backend has none, so `--header` is never needed. In a real
   service the credential would come from the CLI and stay out of these files entirely.
-
-## A caveat on running them today
-
-The ts-spec runner is not implemented yet — `src/main.ts` currently parses the CLI and
-exits with `2`. These files were verified by parsing them with `@cucumber/gherkin`,
-checking every sentence against PRD chapter 4, and executing them against the running
-backend through an equivalent harness: 23 scenarios, 101 assertions, all passing. They are
-therefore true statements about the backend, and they double as a fixture for the runner
-itself once it lands.
